@@ -4,9 +4,13 @@ Jalankan lokal:   pip install -r requirements.txt   lalu   streamlit run app.py
 Data: data/flight_clean_slim.parquet (hasil tiket_clean.py; tanggal kurang lengkap dan anomali volume sudah dikeluarkan).
 Kolom kursi (seat_available) kosong di data sumber, jadi kursi terjual belum bisa dihitung.
 """
+from pathlib import Path
+
 import altair as alt
 import pandas as pd
 import streamlit as st
+
+DATA = Path(__file__).resolve().parent / "data" / "flight_clean_slim.parquet"
 
 st.set_page_config(page_title="Dashboard Tiket Pesawat", layout="wide")
 
@@ -29,7 +33,10 @@ def n(v):
 
 @st.cache_data(show_spinner="Memuat data...")
 def load():
-    df = pd.read_parquet("data/flight_clean_slim.parquet")
+    if not DATA.exists():
+        st.error(f"File data tidak ditemukan: {DATA}. Pastikan folder data/ ikut diunggah ke GitHub bersama app.py.")
+        st.stop()
+    df = pd.read_parquet(DATA)
     df = df[df["trip_type"] != "Tidak diketahui"].copy()
     df["trip_type"] = df["trip_type"].astype(str)
     df["rute"] = df["from_airport"].astype(str) + " – " + df["to_airport"].astype(str)
