@@ -16,6 +16,3 @@ Catatan: pastikan klien mengizinkan data ini dibagikan sebelum mengunggahnya ke 
 
 ## Memperbarui data
 Jalankan `tiket_clean.py` pada data baru, lalu ganti file parquet di folder `data/`.
-
-## Google Colab
-Colab cocok untuk analisis atau pembersihan data (`tiket_clean.py`), tetapi tidak untuk dashboard yang dibagikan dan kurang cocok untuk scraper Agoda, karena situs sering memblokir alamat IP server dan memunculkan verifikasi manusia. Scraper lebih aman dijalankan di laptop.
